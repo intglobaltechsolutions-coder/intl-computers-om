@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — International Computers Oman</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            arabic: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            ic: {
+              cyan: '#009FE3',
+              teal: '#00A8B5',
+              cyanDark: '#007FB8',
+              cyanLight: '#EAF7FD',
+              navy: '#0B2240',
+              slate: '#173259',
+              gold: '#D4A84B',
+              ice: '#F5F9FC',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .admin-surface {
+      background-color: #F5F9FC;
+      background-image:
+        radial-gradient(circle at 80% 15%, rgba(0, 159, 227, 0.12) 0%, transparent 45%),
+        linear-gradient(to right, rgba(11, 34, 64, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(11, 34, 64, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+    }
+  </style>
+</head>
+<body class="admin-surface text-ic-navy font-sans antialiased min-h-screen flex flex-col selection:bg-ic-cyan selection:text-white">
+
+  <!-- Top Brand & Navigation Bar -->
+  <header class="bg-ic-navy text-white border-b border-ic-cyan/30 sticky top-0 z-30 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full bg-white p-0.5 border-2 border-ic-cyan flex items-center justify-center overflow-hidden shrink-0">
+          <img
+            src="Gemini_Generated_Image_rj1kt7rj1kt7rj1k.jpeg"
+            onerror="this.style.display='none'; document.getElementById('adminHeaderFallback').classList.remove('hidden');"
+            alt="International Computers Oman Logo"
+            class="w-full h-full object-cover rounded-full"
+          />
+          <span id="adminHeaderFallback" class="hidden font-black text-ic-navy text-sm">IC</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-black text-sm sm:text-base tracking-tight">INTERNATIONAL COMPUTERS OMAN</span>
+            <span class="px-2 py-0.5 rounded-md bg-ic-gold text-ic-navy font-black text-[10px] uppercase">ADMIN PANEL</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-slate-300">
+            <span>Al Koudh, Seeb, Muscat, Oman • +968 7688 0025</span>
+            <span class="hidden sm:inline text-ic-cyan">•</span>
+            <span class="hidden sm:inline font-arabic font-bold text-ic-cyan">إنترناشيونال للكمبيوتر</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-extrabold text-xs transition">
+          <span>View Storefront (index.html) ↗</span>
+        </a>
+        <button id="headerLogoutBtn" type="button" onclick="logoutAdmin()" class="hidden px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/30 font-extrabold text-xs transition">
+          Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- LOGIN / FIRST-TIME OWNER SETUP CARD -->
+    <section id="loginSection" class="max-w-lg mx-auto bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+      <div class="h-1.5 bg-gradient-to-r from-ic-navy via-ic-cyan to-ic-gold"></div>
+      <div class="p-6 sm:p-8">
+        <div class="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-ic-cyanDark mb-2">
+          <span class="w-2 h-2 rounded-full bg-ic-cyan"></span>
+          <span>STORE OWNER ACCESS</span>
+        </div>
+        <h1 class="text-2xl font-black text-ic-navy">Admin Login &amp; Inventory Control</h1>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Manage products, upload your own device photos, update prices, and sync directly with <code class="font-bold text-ic-navy">index.html</code>.
+        </p>
+
+        <div id="setupNoticeBox" class="mt-4 p-3.5 rounded-2xl bg-ic-cyanLight border border-ic-cyan/30 text-xs text-ic-navy">
+          <div class="font-extrabold mb-0.5">First-Time Setup</div>
+          <div>No owner password is set yet in this browser. Enter your preferred Admin Email and Password below to create your login.</div>
+        </div>
+
+        <form onsubmit="handleAuthSubmit(event)" class="mt-5 space-y-4">
+          <div>
+            <label for="loginEmail" class="block text-xs font-extrabold text-ic-navy mb-1">Owner Email</label>
+            <input id="loginEmail" type="email" required placeholder="owner@internationalcomputers-oman.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-ic-ice border border-slate-200 focus:bg-white focus:outline-none focus:border-ic-cyan transition" />
+          </div>
+          <div>
+            <label for="loginPassword" class="block text-xs font-extrabold text-ic-navy mb-1">Owner Password</label>
+            <input id="loginPassword" type="password" required minlength="4" placeholder="Enter your password" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-ic-ice border border-slate-200 focus:bg-white focus:outline-none focus:border-ic-cyan transition" />
+          </div>
+
+          <div id="loginErrorBox" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold"></div>
+
+          <button id="loginSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-ic-cyan hover:bg-ic-cyanDark text-white font-extrabold text-sm shadow-md shadow-ic-cyan/25 transition">
+            Save &amp; Open Admin Panel
+          </button>
+        </form>
+
+        <div id="resetCredentialsWrap" class="hidden mt-5 pt-4 border-t border-slate-100 text-center">
+          <button type="button" onclick="resetOwnerCredentials()" class="text-xs font-bold text-slate-500 hover:text-rose-600 underline">
+            Reset Saved Admin Email &amp; Password
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUTHENTICATED ADMIN WORKSPACE -->
+    <section id="dashboardSection" class="hidden space-y-7">
+
+      <!-- Top Summary & Sync Controls -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold text-xs">● Active Session</span>
+            <span id="activeOwnerLabel" class="text-xs font-bold text-slate-600"></span>
+            <span class="px-2.5 py-1 rounded-lg bg-ic-cyanLight text-ic-cyanDark font-extrabold text-xs">
+              Synced Key: ic_oman_products_v1
+            </span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black text-ic-navy mt-2">Product &amp; Picture Manager</h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Changes saved here immediately update <code class="font-bold text-ic-navy">localStorage</code> so <code class="font-bold text-ic-navy">index.html</code> displays your latest stock and pictures.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="prepareNewProductForm()" class="px-3.5 py-2 rounded-xl bg-ic-navy hover:bg-ic-slate text-white font-extrabold text-xs transition">
+            + Add New Product
+          </button>
+          <button type="button" onclick="restoreDefaultCatalog()" class="px-3.5 py-2 rounded-xl bg-ic-gold/20 hover:bg-ic-gold/30 text-ic-navy border border-ic-gold font-extrabold text-xs transition">
+            ↻ Restore Default Catalog (25)
+          </button>
+          <button type="button" onclick="toggleChangePasswordBox()" class="px-3.5 py-2 rounded-xl bg-ic-ice hover:bg-slate-200/80 text-ic-navy border border-slate-200 font-extrabold text-xs transition">
+            🔑 Change Password
+          </button>
+          <button type="button" onclick="exportInventoryJson()" class="px-3.5 py-2 rounded-xl bg-ic-ice hover:bg-slate-200/80 text-ic-navy border border-slate-200 font-extrabold text-xs transition">
+            ⬇ Export JSON
+          </button>
+          <label for="importJsonInput" class="cursor-pointer px-3.5 py-2 rounded-xl bg-ic-ice hover:bg-slate-200/80 text-ic-navy border border-slate-200 font-extrabold text-xs transition">
+            ⬆ Import JSON
+          </label>
+          <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" onchange="importInventoryJson(event)" />
+        </div>
+      </div>
+
+      <!-- Change Password Box -->
+      <div id="changePasswordPanel" class="hidden bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+          <div>
+            <h3 class="text-sm font-black text-ic-navy">Change Owner Password</h3>
+            <p class="text-xs text-slate-500">Update your admin login password for this browser session.</p>
+          </div>
+          <button type="button" onclick="toggleChangePasswordBox()" class="text-xs font-bold text-slate-500 hover:text-ic-navy">Close ✕</button>
+        </div>
+        <form onsubmit="handleChangePassword(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+          <div>
+            <label for="currentPasswordInput" class="block text-[11px] font-extrabold text-ic-navy mb-1">Current Password</label>
+            <input id="currentPasswordInput" type="password" required class="w-full px-3 py-2 text-xs bg-ic-ice rounded-xl border border-slate-200 focus:bg-white focus:outline-none focus:border-ic-cyan" />
+          </div>
+          <div>
+            <label for="newPasswordInput" class="block text-[11px] font-extrabold text-ic-navy mb-1">New Password (min 4 chars)</label>
+            <input id="newPasswordInput" type="password" required minlength="4" class="w-full px-3 py-2 text-xs bg-ic-ice rounded-xl border border-slate-200 focus:bg-white focus:outline-none focus:border-ic-cyan" />
+          </div>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-ic-navy hover:bg-ic-slate text-white font-extrabold text-xs transition">
+            Update Password
+          </button>
+        </form>
+      </div>
+
+      <!-- Status Banner -->
+      <div id="statusBanner" class="hidden p-3.5 rounded-2xl border text-xs font-extrabold"></div>
+
+      <!-- ADD / EDIT FORM + LIVE STOREFRONT CARD PREVIEW -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left 7 Cols: Product Details Form -->
+        <form id="productForm" oninput="syncLiveCardPreview()" onsubmit="handleProductSave(event)" class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <h3 id="formHeading" class="text-base font-black text-ic-navy">Add New Product (#26)</h3>
+            <input type="hidden" id="editingProductId" />
+            <button type="button" onclick="prepareNewProductForm()" class="text-xs font-bold text-ic-cyanDark hover:underline">Clear Form</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div>
+              <label for="fieldOrder" class="block text-[11px] font-extrabold text-ic-navy mb-1">Item Code (#)</label>
+              <input id="fieldOrder" type="number" min="1" value="26" required class="w-full px-3 py-2 text-xs bg-ic-ice rounded-xl border border-slate-200 focus:bg-white focus:outline-none focus:border-ic-cyan font-bold" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="fieldTitle" class="block text-[11px] font-extrabold text-ic-navy mb-1">Product Title</label>
+              <input id="fieldTitle" type="text" required placeholder="e.g. iPhone 18 Pro Max (256 GB)" class="w-full px-3 py-2 text-xs bg-ic-ice rounded-xl border border-slate-200 focus:bg-white focus:outline-none focus:border-ic-cyan" />
+            </div>
+            <div>
+              <label for="fieldCondition" class="block text-[11px] font-extrabold text-ic-navy mb-1">Condition</label>
+              <select id="fieldCondition" class="w-full px-3 py-2 text-xs bg-ic-ice rounded-xl border border-slate-200 focus:bg-white focus:outline-none focus:border-ic-cyan font-bold">
+                <option value="Used">Used</option>
+                <option value="Brand New">Brand New</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div>
+              <label for="fieldCategory" class="block text-[11px] font-extrabold text-ic-navy mb-1">Category</label>
+              <select id="fieldCategory" class="w-full px-3 py-2 text-xs bg-ic-ice rounded-xl border border-slate-200 focus:bg-white focus:outline-none focus:border-ic-cyan font-bold">
+                <option value="laptops">laptops</option>
+                <option value="iphone">iphone</option>
+                <option value="chromebooks">chromebooks</option>
+                <option value="android">android</option>
+                <option value="desktops">desktops</option>
+                <option value="laptop-accessories">laptop-accessories</option>
+                <option value="accessories">accessories</option>
+              </select>
+            </div>
+            <div>
+              <label for="fieldPrice" class="block text-[11px] font-extrabold text-ic-navy mb-1">Price (OMR)</label>
+              <input id="fieldPrice" type="text" required placeholder="e.g. 639 OMR" class="w-full px-3 py-2 text-xs bg-ic-ice rounded-xl border border-slate-200 focus:bg-white focus:outline-none focus:border-ic-cyan font-bold" />
+            </div>
+            <div>
+              <label for="fieldOldPrice" class="block text-[11px] font-extrabold text-ic-navy mb-1">Old Price (OMR)</label>
+              <input id="fieldOldPrice" type="text" placeholder="e.g. 669 OMR" class="w-full px-3 py-2 text-xs bg-ic-ice rounded-xl border border-slate-200 focus:bg-white focus:outline-none focus:border-ic-cyan" />
+            </div>
+            <div>
+              <label for="fieldStock" class="block text-[11px] font-extrabold text-ic-navy mb-1">Stock Status</label>
+              <input id="fieldStock" type="text" value="In Stock • Ready" class="w-full px-3 py-2 text-xs bg-ic-ice rounded-xl border border-slate-200 focus:bg-white focus:outline-none focus:border-ic-cyan" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="fieldBadge" class="block text-[11px] font-extrabold text-ic-navy mb-1">Badge Label</label>
+              <input id="fieldBadge" type="text" placeholder="e.g. BRAND NEW • #24" class="w-full px-3 py-2 text-xs bg-ic-ice rounded-xl border border-slate-200 focus:bg-white focus:outline-none focus:border-ic-cyan" />
+            </div>
+            <div>
+              <label for="fieldSpecs" class="block text-[11px] font-extrabold text-ic-navy mb-1">Specs Summary</label>
+              <input id="fieldSpecs" type="text" required placeholder="e.g. 256 GB • 6.9&quot; Super Retina XDR OLED • A20 Pro Chip" class="w-full px-3 py-2 text-xs bg-ic-ice rounded-xl border border-slate-200 focus:bg-white focus:outline-none focus:border-ic-cyan" />
+            </div>
+          </div>
+
+          <!-- Detailed Specs Breakdown -->
+          <div class="p-3.5 rounded-2xl bg-ic-ice border border-slate-200/80 space-y-2.5">
+            <div class="text-[11px] font-black uppercase tracking-wider text-ic-navy">Detailed Specifications</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="specProcessor" class="block text-[10px] font-bold text-slate-600 mb-0.5">Processor / Chip</label>
+                <input id="specProcessor" type="text" placeholder="e.g. A20 Pro Chip or Core i7 11th Gen" class="w-full px-2.5 py-1.5 text-xs bg-white rounded-xl border border-slate-200 focus:outline-none focus:border-ic-cyan" />
+              </div>
+              <div>
+                <label for="specMemory" class="block text-[10px] font-bold text-slate-600 mb-0.5">RAM / Storage</label>
+                <input id="specMemory" type="text" placeholder="e.g. 256 GB or 16GB RAM | 512GB SSD" class="w-full px-2.5 py-1.5 text-xs bg-white rounded-xl border border-slate-200 focus:outline-none focus:border-ic-cyan" />
+              </div>
+              <div>
+                <label for="specDisplay" class="block text-[10px] font-bold text-slate-600 mb-0.5">Display</label>
+                <input id="specDisplay" type="text" placeholder="e.g. 6.9-inch Super Retina XDR OLED" class="w-full px-2.5 py-1.5 text-xs bg-white rounded-xl border border-slate-200 focus:outline-none focus:border-ic-cyan" />
+              </div>
+              <div>
+                <label for="specExtra" class="block text-[10px] font-bold text-slate-600 mb-0.5">Graphics / Camera / Design</label>
+                <input id="specExtra" type="text" placeholder="e.g. 48MP Pro Fusion or 4GB NVIDIA Graphics" class="w-full px-2.5 py-1.5 text-xs bg-white rounded-xl border border-slate-200 focus:outline-none focus:border-ic-cyan" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="fieldFullDetails" class="block text-[11px] font-extrabold text-ic-navy mb-1">Additional Notes / Full Specs Lines (Optional)</label>
+            <textarea id="fieldFullDetails" rows="3" placeholder="Condition: Brand New&#10;Warranty & Availability: Ready in Al Koudh, Seeb" class="w-full px-3 py-2 text-xs bg-ic-ice rounded-xl border border-slate-200 focus:bg-white focus:outline-none focus:border-ic-cyan"></textarea>
+          </div>
+
+          <div class="pt-1 flex flex-wrap items-center justify-between gap-3">
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-ic-navy cursor-pointer">
+              <input id="fieldDeal" type="checkbox" class="rounded border-slate-300 text-ic-cyan focus:ring-ic-cyan" />
+              <span>Feature under 🔥 Hot Deals</span>
+            </label>
+
+            <button type="submit" class="px-6 py-3 rounded-xl bg-ic-cyan hover:bg-ic-cyanDark text-white font-extrabold text-xs sm:text-sm shadow-md shadow-ic-cyan/25 transition">
+              Save Product &amp; Sync Storefront
+            </button>
+          </div>
+        </form>
+
+        <!-- Right 5 Cols: Device Photo Upload + Live Storefront Card Preview -->
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <h3 class="text-base font-black text-ic-navy">Photo Upload &amp; Live Card Preview</h3>
+            <span id="imageModeBadge" class="px-2 py-0.5 rounded-md bg-ic-ice text-slate-600 font-bold text-[10px]">Auto / URL</span>
+          </div>
+
+          <!-- Device Photo File Input -->
+          <div class="p-4 rounded-2xl bg-ic-cyanLight/60 border-2 border-dashed border-ic-cyan/50 text-center">
+            <label for="devicePhotoInput" class="cursor-pointer inline-flex flex-col items-center gap-2 w-full">
+              <div class="w-11 h-11 rounded-2xl bg-ic-navy text-ic-cyan flex items-center justify-center shadow-sm">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+              </div>
+              <span class="px-4 py-2 rounded-xl bg-ic-cyan hover:bg-ic-cyanDark text-white font-extrabold text-xs shadow-sm transition">
+                Upload Picture from Device
+              </span>
+              <span class="text-[11px] text-slate-600 font-medium">
+                Resized &amp; compressed automatically for reliable localStorage saving
+              </span>
+            </label>
+            <input id="devicePhotoInput" type="file" accept="image/*" class="hidden" onchange="handleDevicePhotoUpload(event)" />
+          </div>
+
+          <!-- Optional Direct Image URL -->
+          <div>
+            <label for="fieldImageUrl" class="block text-[11px] font-extrabold text-ic-navy mb-1">Image URL or Data URL</label>
+            <div class="flex gap-2">
+              <input id="fieldImageUrl" type="text" oninput="handleManualImageUrlInput()" placeholder="https://... or uploaded device photo" class="flex-1 px-3 py-2 text-xs bg-ic-ice rounded-xl border border-slate-200 focus:bg-white focus:outline-none focus:border-ic-cyan" />
+              <button type="button" onclick="clearUploadedPhoto()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-ic-navy font-bold text-xs transition">
+                Clear
+              </button>
+            </div>
+            <div id="photoMetaCaption" class="mt-1.5 text-[11px] text-slate-500 font-medium"></div>
+          </div>
+
+          <!-- Live Preview Card Showing Exact Image, Badge, Price, and Specs -->
+          <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
+            <div class="relative bg-gradient-to-b from-white to-ic-ice h-44 p-4 flex items-center justify-center border-b border-slate-100">
+              <span id="previewCodeBadge" class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg text-[11px] font-black bg-ic-navy text-ic-gold shadow-sm">
+                #26
+              </span>
+              <span id="previewStatusBadge" class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wide bg-ic-cyanDark text-white">
+                IN STOCK
+              </span>
+              <img id="livePhotoPreview" src="" alt="Live Product Preview" class="max-h-32 w-full object-contain" />
+            </div>
+            <div class="p-4">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span id="previewStockText" class="text-[11px] font-bold text-emerald-600">● In Stock • Ready</span>
+                <span id="previewConditionText" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-slate-100 text-ic-navy">Used</span>
+              </div>
+              <h4 id="previewCardTitle" class="font-extrabold text-ic-navy text-sm sm:text-base leading-snug">Product Title</h4>
+              <p id="previewCardSpecs" class="text-xs text-slate-500 mt-1 line-clamp-2">Product specifications summary</p>
+              <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-baseline gap-2">
+                <span id="previewCardPrice" class="text-lg font-black text-ic-navy">0 OMR</span>
+                <span id="previewCardOldPrice" class="text-xs text-slate-400 line-through hidden"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INVENTORY LIST TABLE / CARDS -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+          <div>
+            <h3 class="text-base font-black text-ic-navy">Saved Store Inventory (<span id="inventoryCountSpan">0</span> Items)</h3>
+            <p class="text-xs text-slate-500">Search or filter by category, edit any item, or remove sold stock.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <select id="adminCategoryFilter" onchange="renderInventoryList()" class="px-3 py-2 text-xs bg-ic-ice rounded-xl border border-slate-200 focus:bg-white focus:outline-none focus:border-ic-cyan font-bold text-ic-navy">
+              <option value="all">All Categories</option>
+              <option value="laptops">Laptops (#01–#15)</option>
+              <option value="iphone">iPhone (#16–#25)</option>
+              <option value="chromebooks">Chromebooks</option>
+              <option value="android">Android</option>
+              <option value="desktops">Desktops</option>
+              <option value="laptop-accessories">Laptop Accessories</option>
+              <option value="accessories">Mobile Accessories</option>
+            </select>
+            <input id="adminFilterInput" type="text" oninput="renderInventoryList()" placeholder="Search #, model, Used/New..." class="w-full sm:w-60 px-3.5 py-2 text-xs bg-ic-ice rounded-xl border border-slate-200 focus:bg-white focus:outline-none focus:border-ic-cyan" />
+          </div>
+        </div>
+
+        <div id="inventoryListContainer" class="divide-y divide-slate-100"></div>
+      </div>
+
+      <!-- CLEAR INSTRUCTIONS ON USING ADMIN PAGE WITH INDEX.HTML -->
+      <div class="bg-ic-navy text-white rounded-3xl p-6 sm:p-7 border border-ic-cyan/30 shadow-lg space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-ic-gold text-ic-navy font-black text-[10px] uppercase">How It Works</span>
+          <h3 class="text-base sm:text-lg font-black">Using <code class="text-ic-cyan">admin.html</code> Alongside <code class="text-ic-cyan">index.html</code></h3>
+        </div>
+        <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <li><strong>Keep Both Files Together:</strong> Place <code class="font-bold text-white">admin.html</code> and <code class="font-bold text-white">index.html</code> in the same folder on your computer and when uploading to your web host.</li>
+          <li><strong>Upload Your Own Pictures Easily:</strong> Click <strong>Upload Picture from Device</strong> to pick a photo from your phone or laptop. It automatically resizes and compresses into a safe format saved under <code class="font-bold text-ic-cyan">ic_oman_products_v1</code>.</li>
+          <li><strong>Instant Storefront Sync:</strong> Every time you add, edit, or delete an item and save, <code class="font-bold text-white">index.html</code> reads the updated list from <code class="font-bold text-ic-cyan">localStorage</code> automatically.</li>
+          <li><strong>Backup &amp; Transfer Across Devices:</strong> Because <code class="font-bold text-white">localStorage</code> stays inside the current browser, use <strong>Export JSON</strong> to save a backup file and <strong>Import JSON</strong> on another device or browser whenever needed.</li>
+        </ol>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span class="font-bold text-ic-navy">International Computers Oman • Al Koudh, Seeb, Muscat, Oman</span>
+      <span>Support: <a href="tel:+96876880025" class="font-bold text-ic-cyanDark hover:underline">+968 7688 0025</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // Shared storage key used with index.html storefront
+    const STORAGE_KEYS = {
+      PRODUCTS: 'ic_oman_products_v1',
+      ADMIN_AUTH: 'ic_oman_admin_auth_v1',
+      ADMIN_SESSION: 'ic_oman_admin_session_v1'
+    };
+
+    function formatItemNum(num) {
+      return `#${String(Number(num) || 1).padStart(2, '0')}`;
+    }
+
+    function buildPlaceholderImage(title, orderNum) {
+      const label = encodeURIComponent(`${formatItemNum(orderNum)} ${title || 'Product'}`);
+      return `https://placehold.co/600x420/F5F9FC/0B2240?text=${label}`;
+    }
+
+    // Shared catalog image fallback helper.
+    function makeModelFallbackUrl(title, orderNum) {
+      return buildPlaceholderImage(title, orderNum);
+    }
+
+    // Complete default catalog: 15 Laptops (#01–#15) + 10 iPhones (#16–#25) + 12 Android Phones (#26–#37) + 18 Laptop Accessories (#38–#55)
+    const defaultInventory = [
+      // 15 Numbered Laptops (#01 to #15)
+      {
+        id: 'laptop-01',
+        order: 1,
+        title: 'Dell Latitude 5300',
+        condition: 'Used',
+        category: 'laptops',
+        deal: true,
+        badge: 'USED • #01',
+        badgeClass: 'bg-ic-cyanDark text-white',
+        specs: 'Core i5 8th Gen • 8GB RAM | 256GB SSD • 13.3" Display',
+        fullDetails: 'Item Number: #01\nCondition: Used\nProcessor: Intel Core i5 8th Generation\nRAM: 8GB DDR4\nStorage: 256GB SSD\nDisplay: 13.3-inch Display\nAvailability: In Stock • Ready in Oman',
+        price: '69 OMR',
+        oldPrice: '85 OMR',
+        stock: 'In Stock • Ready',
+        image: 'https://i.dell.com/is/image/DellContent//content/dam/global-site-design/product_images/dell_client_products/notebooks/latitude_notebooks/13_5300/global_spi/ng/notebook-latitude-13-5300-black-campaign-hero-504x350-ng.psd?fmt=png-alpha&wid=504&hei=350',
+        fallbackText: 'Dell Latitude 5300'
+      },
+      {
+        id: 'laptop-02',
+        order: 2,
+        title: 'Lenovo ThinkPad L490 / L480',
+        condition: 'Used',
+        category: 'laptops',
+        deal: true,
+        badge: 'USED • #02',
+        badgeClass: 'bg-emerald-600 text-white',
+        specs: 'Core i5 8th Gen • 8GB RAM | 256GB SSD • 14" Display',
+        fullDetails: 'Item Number: #02\nCondition: Used\nProcessor: Intel Core i5 8th Generation\nRAM: 8GB DDR4\nStorage: 256GB SSD\nDisplay: 14-inch Display\nAvailability: In Stock • Ready in Oman',
+        price: '67 OMR',
+        oldPrice: '80 OMR',
+        stock: 'In Stock • Ready',
+        image: 'https://p2-ofp.static.pub/fes/cms/2021/06/29/6t3t00j3r2081w9524906163010668.png',
+        fallbackText: 'Lenovo ThinkPad L490 / L480'
+      },
+      {
+        id: 'laptop-03',
+        order: 3,
+        title: 'Dell Latitude 5310',
+        condition: 'Used',
+        category: 'laptops',
+        deal: false,
+        badge: 'USED • #03',
+        badgeClass: 'bg-ic-navy text-white',
+        specs: 'Core i5 10th Gen • 8GB RAM | 256GB SSD • 13.3" Display',
+        fullDetails: 'Item Number: #03\nCondition: Used\nProcessor: Intel Core i5 10th Generation\nRAM: 8GB DDR4\nStorage: 256GB SSD\nDisplay: 13.3-inch Display\nAvailability: In Stock • Ready in Oman',
+        price: '74 OMR',
+        oldPrice: '89 OMR',
+        stock: 'In Stock • Ready',
+        image: 'https://i.dell.com/is/image/DellContent//content/dam/global-site-design/product_images/dell_client_products/notebooks/latitude_notebooks/13_5310/global_spi/ng/notebook-latitude-13-5310-gray-campaign-hero-504x350-ng.psd?fmt=png-alpha&wid=504&hei=350',
+        fallbackText: 'Dell Latitude 5310'
+      },
+      {
+        id: 'laptop-04',
+        order: 4,
+        title: 'HP ProBook 430 G7',
+        condition: 'Used',
+        category: 'laptops',
+        deal: false,
+        badge: 'USED • #04',
+        badgeClass: 'bg-ic-cyanDark text-white',
+        specs: 'Core i5 10th Gen • 8GB RAM | 256GB SSD • 14" Display',
+        fullDetails: 'Item Number: #04\nCondition: Used\nProcessor: Intel Core i5 10th Generation\nRAM: 8GB DDR4\nStorage: 256GB SSD\nDisplay: 14-inch Display\nAvailability: In Stock • Ready in Oman',
+        price: '79 OMR',
+        oldPrice: '95 OMR',
+        stock: 'In Stock • Ready',
+        image: 'https://ssl-product-images.www8-hp.com/digmedialib/prodimg/lowres/c06458734.png',
+        fallbackText: 'HP ProBook 430 G7'
+      },
+      {
+        id: 'laptop-05',
+        order: 5,
+        title: 'HP EliteBook 840 G7',
+        condition: 'Used',
+        category: 'laptops',
+        deal: true,
+        badge: 'USED • #05',
+        badgeClass: 'bg-ic-gold text-ic-navy',
+        specs: 'Core i7 10th Gen • 16GB RAM | 256GB SSD • 14" Display',
+        fullDetails: 'Item Number: #05\nCondition: Used\nProcessor: Intel Core i7 10th Generation\nRAM: 16GB DDR4\nStorage: 256GB SSD\nDisplay: 14-inch Display\nAvailability: In Stock • Ready in Oman',
+        price: '119 OMR',
+        oldPrice: '138 OMR',
+        stock: 'In Stock • Ready',
+        image: 'https://ssl-product-images.www8-hp.com/digmedialib/prodimg/lowres/c06636647.png',
+        fallbackText: 'HP EliteBook 840 G7'
+      },
+      {
+        id: 'laptop-06',
+        order: 6,
+        title: 'HP EliteBook 840 G9',
+        condition: 'Used',
+        category: 'laptops',
+        deal: true,
+        badge: 'USED • #06',
+        badgeClass: 'bg-rose-600 text-white',
+        specs: 'Core i7 12th Gen • 16GB RAM | 256GB SSD • 14" Display',
+        fullDetails: 'Item Number: #06\nCondition: Used\nProcessor: Intel Core i7 12th Generation\nRAM: 16GB DDR5\nStorage: 256GB SSD\nDisplay: 14-inch Display\nAvailability: In Stock • Ready in Oman',
+        price: '189 OMR',
+        oldPrice: '215 OMR',
+        stock: 'In Stock • Ready',
+        image: 'https://ssl-product-images.www8-hp.com/digmedialib/prodimg/lowres/c08190156.png',
+        fallbackText: 'HP EliteBook 840 G9'
+      },
+      {
+        id: 'laptop-07',
+        order: 7,
+        title: 'Dell Latitude 5320',
+        condition: 'Used',
+        category: 'laptops',
+        deal: false,
+        badge: 'USED • #07',
+        badgeClass: 'bg-ic-navy text-white',
+        specs: 'Core i7 11th Gen • 16GB RAM | 256GB SSD • 13.3" Display',
+        fullDetails: 'Item Number: #07\nCondition: Used\nProcessor: Intel Core i7 11th Generation\nRAM: 16GB DDR4\nStorage: 256GB SSD\nDisplay: 13.3-inch Display\nAvailability: In Stock • Ready in Oman',
+        price: '119 OMR',
+        oldPrice: '135 OMR',
+        stock: 'In Stock • Ready',
+        image: 'https://i.dell.com/is/image/DellContent//content/dam/global-site-design/product_images/dell_client_products/notebooks/latitude_notebooks/13_5320/global_spi/ng/notebook-latitude-13-5320-gray-campaign-hero-504x350-ng.psd?fmt=png-alpha&wid=504&hei=350',
+        fallbackText: 'Dell Latitude 5320 i7'
+      },
+      {
+        id: 'laptop-08',
+        order: 8,
+        title: 'Dell Latitude 5420',
+        condition: 'Used',
+        category: 'laptops',
+        deal: true,
+        badge: 'USED • #08',
+        badgeClass: 'bg-ic-gold text-ic-navy',
+        specs: 'Core i7 11th Gen • 16GB RAM | 256GB SSD • 14" Display',
+        fullDetails: 'Item Number: #08\nCondition: Used\nProcessor: Intel Core i7 11th Generation\nRAM: 16GB DDR4\nStorage: 256GB SSD\nDisplay: 14-inch Display\nAvailability: In Stock • Ready in Oman',
+        price: '125 OMR',
+        oldPrice: '145 OMR',
+        stock: 'In Stock • Ready',
+        image: 'https://i.dell.com/is/image/DellContent//content/dam/global-site-design/product_images/dell_client_products/notebooks/latitude_notebooks/14_5420/global_spi/ng/notebook-latitude-14-5420-gray-campaign-hero-504x350-ng.psd?fmt=png-alpha&wid=504&hei=350',
+        fallbackText: 'Dell Latitude 5420 i7'
+      },
+      {
+        id: 'laptop-09',
+        order: 9,
+        title: 'HP EliteBook x360 1030 G8',
+        condition: 'Used',
+        category: 'laptops',
+        deal: true,
+        badge: 'USED • #09',
+        badgeClass: 'bg-ic-cyan text-white',
+        specs: 'Core i7 • 16GB RAM | 256GB SSD • Touchscreen',
+        fullDetails: 'Item Number: #09\nCondition: Used\nProcessor: Intel Core i7\nRAM: 16GB\nStorage: 256GB SSD\nDisplay: Touchscreen (360° Convertible)\nAvailability: In Stock • Ready in Oman',
+        price: '179 OMR',
+        oldPrice: '205 OMR',
+        stock: 'In Stock • Ready',
+        image: 'https://ssl-product-images.www8-hp.com/digmedialib/prodimg/lowres/c06968971.png',
+        fallbackText: 'HP EliteBook x360 1030 G8'
+      },
+      {
+        id: 'laptop-10',
+        order: 10,
+        title: 'Dell Latitude 5320',
+        condition: 'Used',
+        category: 'laptops',
+        deal: false,
+        badge: 'USED • #10',
+        badgeClass: 'bg-ic-cyanDark text-white',
+        specs: 'Core i5 11th Gen • 16GB RAM | 256GB SSD • 13.3" Display',
+        fullDetails: 'Item Number: #10\nCondition: Used\nProcessor: Intel Core i5 11th Generation\nRAM: 16GB DDR4\nStorage: 256GB SSD\nDisplay: 13.3-inch Display\nAvailability: In Stock • Ready in Oman',
+        price: '115 OMR',
+        oldPrice: '130 OMR',
+        stock: 'In Stock • Ready',
+        image: 'https://i.dell.com/is/image/DellContent//content/dam/global-site-design/product_images/dell_client_products/notebooks/latitude_notebooks/13_5320/global_spi/ng/notebook-latitude-13-5320-gray-campaign-hero-504x350-ng.psd?fmt=png-alpha&wid=504&hei=350',
+        fallbackText: 'Dell Latitude 5320 i5'
+      },
+      {
+        id: 'laptop-11',
+        order: 11,
+        title: 'Dell Latitude 5420',
+        condition: 'Used',
+        category: 'laptops',
+        deal: true,
+        badge: 'USED • #11',
+        badgeClass: 'bg-emerald-600 text-white',
+        specs: 'Core i5 11th Gen • 8GB RAM | 256GB SSD • 14" Touchscreen',
+        fullDetails: 'Item Number: #11\nCondition: Used\nProcessor: Intel Core i5 11th Generation\nRAM: 8GB DDR4\nStorage: 256GB SSD\nDisplay: 14-inch Touchscreen\nAvailability: In Stock • Ready in Oman',
+        price: '99 OMR',
+        oldPrice: '115 OMR',
+        stock: 'In Stock • Ready',
+        image: 'https://i.dell.com/is/image/DellContent//content/dam/global-site-design/product_images/dell_client_products/notebooks/latitude_notebooks/14_5420/global_spi/ng/notebook-latitude-14-5420-gray-campaign-hero-504x350-ng.psd?fmt=png-alpha&wid=504&hei=350',
+        fallbackText: 'Dell Latitude 5420 Touch'
+      },
+      {
+        id: 'laptop-12',
+        order: 12,
+        title: 'Dell Latitude 5520',
+        condition: 'Used',
+        category: 'laptops',
+        deal: false,
+        badge: 'USED • #12',
+        badgeClass: 'bg-ic-navy text-white',
+        specs: 'Core i5 11th Gen • 16GB RAM | 256GB SSD • 15.6" Touchscreen',
+        fullDetails: 'Item Number: #12\nCondition: Used\nProcessor: Intel Core i5 11th Generation\nRAM: 16GB DDR4\nStorage: 256GB SSD\nDisplay: 15.6-inch Touchscreen\nAvailability: In Stock • Ready in Oman',
+        price: '149 OMR',
+        oldPrice: '169 OMR',
+        stock: 'In Stock • Ready',
+        image: 'https://i.dell.com/is/image/DellContent//content/dam/global-site-design/product_images/dell_client_products/notebooks/latitude_notebooks/15_5520/global_spi/ng/notebook-latitude-15-5520-gray-campaign-hero-504x350-ng.psd?fmt=png-alpha&wid=504&hei=350',
+        fallbackText: 'Dell Latitude 5520 Touch'
+      },
+      {
+        id: 'laptop-13',
+        order: 13,
+        title: 'Dell Latitude 7320',
+        condition: 'Used',
+        category: 'laptops',
+        deal: true,
+        badge: 'USED • #13',
+        badgeClass: 'bg-ic-cyanDark text-white',
+        specs: 'Core i5 11th Gen • 16GB RAM | 512GB SSD • 13.3" Touch • Detachable',
+        fullDetails: 'Item Number: #13\nCondition: Used\nProcessor: Intel Core i5 11th Generation\nRAM: 16GB\nStorage: 512GB SSD\nDisplay: 13.3-inch Touchscreen\nDesign: Detachable Design\nAvailability: In Stock • Ready in Oman',
+        price: '145 OMR',
+        oldPrice: '165 OMR',
+        stock: 'In Stock • Ready',
+        image: 'https://i.dell.com/is/image/DellContent//content/dam/global-site-design/product_images/dell_client_products/notebooks/latitude_notebooks/13_7320_detachable/global_spi/ng/notebook-latitude-13-7320-detachable-campaign-hero-504x350-ng.psd?fmt=png-alpha&wid=504&hei=350',
+        fallbackText: 'Dell Latitude 7320 Detachable'
+      },
+      {
+        id: 'laptop-14',
+        order: 14,
+        title: 'Dell Precision 3561',
+        condition: 'Used',
+        category: 'laptops',
+        deal: true,
+        badge: 'USED • #14',
+        badgeClass: 'bg-rose-600 text-white',
+        specs: 'Core i5 • 16GB RAM | 500GB SSD • 15.6" Display • 4GB NVIDIA',
+        fullDetails: 'Item Number: #14\nCondition: Used\nProcessor: Intel Core i5\nRAM: 16GB\nStorage: 500GB SSD\nDisplay: 15.6-inch Display\nGraphics: 4GB NVIDIA Graphics\nAvailability: In Stock • Ready in Oman',
+        price: '189 OMR',
+        oldPrice: '215 OMR',
+        stock: 'In Stock • Ready',
+        image: 'https://i.dell.com/is/image/DellContent//content/dam/global-site-design/product_images/dell_client_products/workstations/precision_laptops/15_3561/global_spi/ng/workstation-precision-15-3561-gray-campaign-hero-504x350-ng.psd?fmt=png-alpha&wid=504&hei=350',
+        fallbackText: 'Dell Precision 3561'
+      },
+      {
+        id: 'laptop-15',
+        order: 15,
+        title: 'HP ZBook',
+        condition: 'Used',
+        category: 'laptops',
+        deal: true,
+        badge: 'USED • #15',
+        badgeClass: 'bg-ic-navy text-ic-gold',
+        specs: 'Core i7 10th Gen • 16GB RAM | 256GB SSD • 15.6" Display • 4GB NVIDIA',
+        fullDetails: 'Item Number: #15\nCondition: Used\nProcessor: Intel Core i7 10th Generation\nRAM: 16GB\nStorage: 256GB SSD\nDisplay: 15.6-inch Display\nGraphics: 4GB NVIDIA Graphics\nAvailability: In Stock • Ready in Oman',
+        price: '175 OMR',
+        oldPrice: '199 OMR',
+        stock: 'In Stock • Ready',
+        image: 'https://ssl-product-images.www8-hp.com/digmedialib/prodimg/lowres/c06968939.png',
+        fallbackText: 'HP ZBook'
+      },
+
+      // 6 Used iPhones (#16 to #21)
+      {
+        id: 'iphone-16',
+        order: 16,
+        title: 'iPhone 13',
+        condition: 'Used',
+        category: 'iphone',
+        deal: true,
+        badge: 'USED • #16',
+        badgeClass: 'bg-ic-cyanDark text-white',
+        specs: '128 GB • Super Retina XDR Display • A15 Bionic',
+        fullDetails: 'Item Number: #16\nCondition: Used\nStorage: 128 GB\nDisplay: Super Retina XDR Display\nChip: A15 Bionic\nAvailability: In Stock • Ready in Oman',
+        price: '115 OMR',
+        oldPrice: '130 OMR',
+        stock: 'In Stock • Ready',
+        image: "https://images.fixje.nl/wp-content/uploads/2022/09/Refurbished-iPhone-13-blauw-1.png",
+        fallbackText: 'iPhone 13'
+      },
+      {
+        id: 'iphone-17',
+        order: 17,
+        title: 'iPhone 13 Pro',
+        condition: 'Used',
+        category: 'iphone',
+        deal: false,
+        badge: 'USED • #17',
+        badgeClass: 'bg-ic-navy text-white',
+        specs: '256 GB • Super Retina XDR with ProMotion • A15 Bionic',
+        fullDetails: 'Item Number: #17\nCondition: Used\nStorage: 256 GB\nDisplay: Super Retina XDR with ProMotion\nChip: A15 Bionic\nAvailability: In Stock • Ready in Oman',
+        price: '155 OMR',
+        oldPrice: '172 OMR',
+        stock: 'In Stock • Ready',
+        image: "https://static01.galaxus.com/productimages/2/1/3/8/1/4/6/2/7/3/3/0/9/0/8/2/4/1/019fed11-e665-7e21-8d2e-1a51d0b5866b_sea.jpeg",
+        fallbackText: 'iPhone 13 Pro'
+      },
+      {
+        id: 'iphone-18',
+        order: 18,
+        title: 'iPhone 13 Pro Max',
+        condition: 'Used',
+        category: 'iphone',
+        deal: true,
+        badge: 'USED • #18',
+        badgeClass: 'bg-ic-gold text-ic-navy',
+        specs: '256 GB • 6.7-inch Super Retina XDR OLED • A15 Bionic',
+        fullDetails: 'Item Number: #18\nCondition: Used\nStorage: 256 GB\nDisplay: 6.7-inch Super Retina XDR OLED\nChip: A15 Bionic\nAvailability: In Stock • Ready in Oman',
+        price: '185 OMR',
+        oldPrice: '205 OMR',
+        stock: 'In Stock • Ready',
+        image: "https://macnificos.com/cdn/shop/files/MLL93QL_A-rossellimac-productos-macnificos.jpg?v=1744879961",
+        fallbackText: 'iPhone 13 Pro Max'
+      },
+      {
+        id: 'iphone-19',
+        order: 19,
+        title: 'iPhone 12 Pro Max',
+        condition: 'Used',
+        category: 'iphone',
+        deal: false,
+        badge: 'USED • #19',
+        badgeClass: 'bg-emerald-600 text-white',
+        specs: '256 GB • 6.7-inch Super Retina XDR OLED • A14 Bionic',
+        fullDetails: 'Item Number: #19\nCondition: Used\nStorage: 256 GB\nDisplay: 6.7-inch Super Retina XDR OLED\nChip: A14 Bionic\nAvailability: In Stock • Ready in Oman',
+        price: '149 OMR',
+        oldPrice: '165 OMR',
+        stock: 'In Stock • Ready',
+        image: "https://cdn.nguyenkimmall.com/images/detailed/699/10047728-dien-thoai-iphone-12-pro-max-128gb-vang-1.jpg",
+        fallbackText: 'iPhone 12 Pro Max'
+      },
+      {
+        id: 'iphone-20',
+        order: 20,
+        title: 'iPhone 15 Pro Max',
+        condition: 'Used',
+        category: 'iphone',
+        deal: true,
+        badge: 'USED • #20',
+        badgeClass: 'bg-ic-cyanDark text-white',
+        specs: '256 GB • 6.7-inch Super Retina XDR • Titanium Design • A17 Pro',
+        fullDetails: 'Item Number: #20\nCondition: Used\nStorage: 256 GB\nDisplay: 6.7-inch Super Retina XDR\nDesign & Chip: Titanium Design • A17 Pro\nAvailability: In Stock • Ready in Oman',
+        price: '275 OMR',
+        oldPrice: '299 OMR',
+        stock: 'In Stock • Ready',
+        image: "https://phonesdirect.com/cdn/shop/files/iPhone-15-promax-natural_bb479a29-1cb5-449a-92c5-dd6230019503.jpg?v=1757516901",
+        fallbackText: 'iPhone 15 Pro Max'
+      },
+      {
+        id: 'iphone-21',
+        order: 21,
+        title: 'iPhone 16 Pro Max',
+        condition: 'Used',
+        category: 'iphone',
+        deal: true,
+        badge: 'USED • #21',
+        badgeClass: 'bg-rose-600 text-white',
+        specs: '256 GB • 6.9-inch Super Retina XDR • Titanium Design • A18 Pro',
+        fullDetails: 'Item Number: #21\nCondition: Used\nStorage: 256 GB\nDisplay: 6.9-inch Super Retina XDR\nDesign & Chip: Titanium Design • A18 Pro\nAvailability: In Stock • Ready in Oman',
+        price: '355 OMR',
+        oldPrice: '380 OMR',
+        stock: 'In Stock • Ready',
+        image: "https://images.fravega.com/f1000/b0f5e83b08971961b1b92c9842f8a124.jpg",
+        fallbackText: 'iPhone 16 Pro Max'
+      },
+
+      // 4 Brand New iPhones (#22 to #25)
+      {
+        id: 'iphone-22',
+        order: 22,
+        title: 'iPhone 17 Pro',
+        condition: 'Brand New',
+        category: 'iphone',
+        deal: true,
+        badge: 'NEW • #22',
+        badgeClass: 'bg-ic-cyan text-white',
+        specs: '256 GB • 6.3-inch ProMotion OLED • A19 Pro Chip • 48MP Cameras',
+        fullDetails: 'Item Number: #22\nCondition: Brand New\nStorage: 256 GB\nDisplay: 6.3-inch ProMotion OLED\nChip & Camera: A19 Pro Chip • 48MP Triple Cameras\nAvailability: In Stock • Brand New',
+        price: '479 OMR',
+        oldPrice: '499 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://www.pbtech.co.nz/imgprod/M/P/MPHAPP817212.jpg?h=3366490703",
+        fallbackText: 'iPhone 17 Pro'
+      },
+      {
+        id: 'iphone-23',
+        order: 23,
+        title: 'iPhone 17 Pro Max',
+        condition: 'Brand New',
+        category: 'iphone',
+        deal: true,
+        badge: 'NEW • #23',
+        badgeClass: 'bg-ic-navy text-ic-gold',
+        specs: '256 GB • Super Retina XDR ProMotion OLED • A19 Pro Chip',
+        fullDetails: 'Item Number: #23\nCondition: Brand New\nStorage: 256 GB\nDisplay: Super Retina XDR ProMotion OLED\nChip: A19 Pro Chip\nAvailability: In Stock • Brand New',
+        price: '549 OMR',
+        oldPrice: '575 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://re.now/cdn/shop/files/OPM-3146_Apple_iPhone17ProMax_blue_image1_df5a3eed-3930-4238-a97d-6751f4318212.png?v=1768291851&width=1000",
+        fallbackText: 'iPhone 17 Pro Max'
+      },
+      {
+        id: 'iphone-24',
+        order: 24,
+        title: 'iPhone 18 Pro Max',
+        condition: 'Brand New',
+        category: 'iphone',
+        deal: true,
+        badge: 'NEW • #24',
+        badgeClass: 'bg-rose-600 text-white',
+        specs: '256 GB • 6.9-inch Super Retina XDR OLED • A20 Pro Chip • 48MP Pro Fusion',
+        fullDetails: 'Item Number: #24\nCondition: Brand New\nStorage: 256 GB\nDisplay: 6.9-inch Super Retina XDR OLED\nChip & Camera: A20 Pro Chip • 48MP Pro Fusion\nAvailability: In Stock • Brand New',
+        price: '639 OMR',
+        oldPrice: '669 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://tehnomag.com/upload/catalog/product/11104/thumb/mobitel-apple-iphone-18-pro-max-512gb-black-mjxt4s_6aac0d5d9a1c3_650xr.jpg",
+        fallbackText: 'iPhone 18 Pro Max'
+      },
+      {
+        id: 'iphone-25',
+        order: 25,
+        title: 'iPhone 18 Pro',
+        condition: 'Brand New',
+        category: 'iphone',
+        deal: true,
+        badge: 'NEW • #25',
+        badgeClass: 'bg-ic-cyanDark text-white',
+        specs: '256 GB • Super Retina XDR OLED • A20 Pro Chip • 48MP Pro Fusion',
+        fullDetails: 'Item Number: #25\nCondition: Brand New\nStorage: 256 GB\nDisplay: Super Retina XDR OLED\nChip & Camera: A20 Pro Chip • 48MP Pro Fusion\nAvailability: In Stock • Brand New',
+        price: '587 OMR',
+        oldPrice: '615 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://assets.odido.nl/648x648/21f041d5de/hc-fg-c_apple_iphone-18-pro_front-back_black_648x648.webp",
+        fallbackText: 'iPhone 18 Pro'
+      },
+
+      // 12 Brand New Android Mobile Phones (#26 to #37)
+      {
+        id: 'mobile-26',
+        order: 26,
+        title: 'OPPO A6x 5G',
+        condition: 'Brand New',
+        category: 'android',
+        deal: true,
+        badge: 'NEW • #26',
+        badgeClass: 'bg-ic-cyan text-white',
+        specs: '12GB RAM (4GB + 8GB Extended) • 128GB Storage • Brand New',
+        fullDetails: 'Item Number: #26\nCondition: Brand New\nRAM: 12GB (4GB + 8GB Extended)\nStorage: 128GB\nNetwork: 5G Smartphone\nAvailability: In Stock • Brand New in Oman',
+        price: '79 OMR',
+        oldPrice: '89 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://www.oppostore.com.au/cdn/shop/files/1.OPPO_A6x_5G_Productimages_BlackPurple_Front_Back_RGB_76e5acf6-dd96-40d6-8f99-4cba51e03c9c.png?v=1770084072&width=2800",
+        fallbackText: 'OPPO A6x 5G'
+      },
+      {
+        id: 'mobile-27',
+        order: 27,
+        title: 'Realme C100i',
+        condition: 'Brand New',
+        category: 'android',
+        deal: false,
+        badge: 'NEW • #27',
+        badgeClass: 'bg-ic-navy text-white',
+        specs: '4GB RAM • 64GB Storage • Brand New Smartphone',
+        fullDetails: 'Item Number: #27\nCondition: Brand New\nRAM: 4GB\nStorage: 64GB\nAvailability: In Stock • Brand New in Oman',
+        price: '54 OMR',
+        oldPrice: '62 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://cdnpro.eraspace.com/media/catalog/product/r/e/realme_c100i_dawn_purple_01_2.webp",
+        fallbackText: 'Realme C100i'
+      },
+      {
+        id: 'mobile-28',
+        order: 28,
+        title: 'Realme Note 70',
+        condition: 'Brand New',
+        category: 'android',
+        deal: true,
+        badge: 'NEW • #28',
+        badgeClass: 'bg-emerald-600 text-white',
+        specs: '12GB RAM • 128GB Storage • Brand New Smartphone',
+        fullDetails: 'Item Number: #28\nCondition: Brand New\nRAM: 12GB\nStorage: 128GB\nAvailability: In Stock • Brand New in Oman',
+        price: '55 OMR',
+        oldPrice: '64 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://www.dismac.com.bo/media/catalog/product/1/_/1_1290.jpg",
+        fallbackText: 'Realme Note 70'
+      },
+      {
+        id: 'mobile-29',
+        order: 29,
+        title: 'HONOR Play20A',
+        condition: 'Brand New',
+        category: 'android',
+        deal: false,
+        badge: 'NEW • #29',
+        badgeClass: 'bg-ic-cyanDark text-white',
+        specs: '4GB RAM • 128GB Storage • Brand New Smartphone',
+        fullDetails: 'Item Number: #29\nCondition: Brand New\nRAM: 4GB\nStorage: 128GB\nAvailability: In Stock • Brand New in Oman',
+        price: '58 OMR',
+        oldPrice: '66 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://img.myipadbox.com/upload/store/product_l/EDA005315001C.jpg",
+        fallbackText: 'HONOR Play20A'
+      },
+      {
+        id: 'mobile-30',
+        order: 30,
+        title: 'HONOR X5c',
+        condition: 'Brand New',
+        category: 'android',
+        deal: false,
+        badge: 'NEW • #30',
+        badgeClass: 'bg-ic-navy text-ic-gold',
+        specs: '4GB RAM • 64GB Storage • Brand New Smartphone',
+        fullDetails: 'Item Number: #30\nCondition: Brand New\nRAM: 4GB\nStorage: 64GB\nAvailability: In Stock • Brand New in Oman',
+        price: '57 OMR',
+        oldPrice: '65 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://cdn.mafrservices.com/pim-content/SAU/media/product/755325/1762430405/755325_main.jpg",
+        fallbackText: 'HONOR X5c'
+      },
+      {
+        id: 'mobile-31',
+        order: 31,
+        title: 'HONOR CHOICE T10',
+        condition: 'Brand New',
+        category: 'android',
+        deal: true,
+        badge: 'NEW • #31',
+        badgeClass: 'bg-rose-600 text-white',
+        specs: '4GB RAM • 64GB Storage • Brand New Smartphone',
+        fullDetails: 'Item Number: #31\nCondition: Brand New\nRAM: 4GB\nStorage: 64GB\nAvailability: In Stock • Brand New in Oman',
+        price: '42 OMR',
+        oldPrice: '49 OMR',
+        stock: 'In Stock • Brand New',
+        image: makeModelFallbackUrl('HONOR CHOICE T10 64GB', 31),
+        fallbackText: 'HONOR CHOICE T10'
+      },
+      {
+        id: 'mobile-32',
+        order: 32,
+        title: 'Samsung Galaxy A07',
+        condition: 'Brand New',
+        category: 'android',
+        deal: true,
+        badge: 'NEW • #32',
+        badgeClass: 'bg-ic-cyan text-white',
+        specs: '4GB RAM • 64GB Storage • Samsung Galaxy Series',
+        fullDetails: 'Item Number: #32\nCondition: Brand New\nRAM: 4GB\nStorage: 64GB\nBrand: Samsung Galaxy\nAvailability: In Stock • Brand New in Oman',
+        price: '51.500 OMR',
+        oldPrice: '58 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://media-ik.croma.com/Croma%20Assets/Communication/Mobiles/Images/319535_0_DgitUQUEV.png?updatedAt=1762155960256",
+        fallbackText: 'Samsung Galaxy A07'
+      },
+      {
+        id: 'mobile-33',
+        order: 33,
+        title: 'Samsung Galaxy A06',
+        condition: 'Brand New',
+        category: 'android',
+        deal: false,
+        badge: 'NEW • #33',
+        badgeClass: 'bg-ic-cyanDark text-white',
+        specs: '4GB RAM • 64GB Storage • Samsung Galaxy Series',
+        fullDetails: 'Item Number: #33\nCondition: Brand New\nRAM: 4GB\nStorage: 64GB\nBrand: Samsung Galaxy\nAvailability: In Stock • Brand New in Oman',
+        price: '45 OMR',
+        oldPrice: '52 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://imports77.com/cdn/shop/files/CelularSamsungGalaxyA064_64GB-Negro_53843726-150c-4a4a-8eb6-4d9d1644608c.png?v=1726612719",
+        fallbackText: 'Samsung Galaxy A06'
+      },
+      {
+        id: 'mobile-34',
+        order: 34,
+        title: 'ZTE Blade A35e',
+        condition: 'Brand New',
+        category: 'android',
+        deal: true,
+        badge: 'NEW • #34',
+        badgeClass: 'bg-emerald-600 text-white',
+        specs: '6GB RAM (2GB + 4GB Extended) • 64GB Storage • Brand New',
+        fullDetails: 'Item Number: #34\nCondition: Brand New\nRAM: 6GB (2GB + 4GB Extended)\nStorage: 64GB\nAvailability: In Stock • Brand New in Oman',
+        price: '42 OMR',
+        oldPrice: '48 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://media.gadgetbytenepal.com/2025/03/ZTE-Blade-A35e-Mint-Green.png",
+        fallbackText: 'ZTE Blade A35e'
+      },
+      {
+        id: 'mobile-35',
+        order: 35,
+        title: 'Moto G06',
+        condition: 'Brand New',
+        category: 'android',
+        deal: true,
+        badge: 'NEW • #35',
+        badgeClass: 'bg-ic-navy text-ic-gold',
+        specs: '4GB RAM • 64GB Storage • Motorola Brand New',
+        fullDetails: 'Item Number: #35\nCondition: Brand New\nRAM: 4GB\nStorage: 64GB\nBrand: Motorola\nAvailability: In Stock • Brand New in Oman',
+        price: '41.500 OMR',
+        oldPrice: '48 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://covercompany.com.uy/cdn/shop/files/MotorolaMotoG06azul0.jpg?v=1769792466",
+        fallbackText: 'Moto G06'
+      },
+      {
+        id: 'mobile-36',
+        order: 36,
+        title: 'HONOR X6e',
+        condition: 'Brand New',
+        category: 'android',
+        deal: false,
+        badge: 'NEW • #36',
+        badgeClass: 'bg-ic-cyanDark text-white',
+        specs: '4GB RAM • 128GB Storage • Brand New Smartphone',
+        fullDetails: 'Item Number: #36\nCondition: Brand New\nRAM: 4GB\nStorage: 128GB\nAvailability: In Stock • Brand New in Oman',
+        price: '64 OMR',
+        oldPrice: '72 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://i.gadgets360cdn.com/products/large/Honor-X6e-DB-709x800-1785326864.jpg?downsize=%2A%3A40",
+        fallbackText: 'HONOR X6e'
+      },
+      {
+        id: 'mobile-37',
+        order: 37,
+        title: 'Redmi 17',
+        condition: 'Brand New',
+        category: 'android',
+        deal: true,
+        badge: 'NEW • #37',
+        badgeClass: 'bg-rose-600 text-white',
+        specs: '4GB RAM • 128GB Storage • Xiaomi Redmi Series',
+        fullDetails: 'Item Number: #37\nCondition: Brand New\nRAM: 4GB\nStorage: 128GB\nBrand: Xiaomi Redmi\nAvailability: In Stock • Brand New in Oman',
+        price: '67 OMR',
+        oldPrice: '76 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://static.ollo.it/img/catalog/2048x2048/xiaomi-redmi-17-17-8-cm-6-99-4g-usb-tipo-c-4-gb-128-gb-7500-mah-nero_1692059_961147.jpg",
+        fallbackText: 'Redmi 17'
+      },
+
+      // 18 Laptop & Computer Accessories (#38 to #55)
+      {
+        id: 'acc-38',
+        order: 38,
+        title: 'USB Wired Mouse ZM59/52',
+        condition: 'Brand New',
+        category: 'laptop-accessories',
+        deal: false,
+        badge: 'NEW • #38',
+        badgeClass: 'bg-ic-cyanDark text-white',
+        specs: 'Optical USB Wired Mouse • Plug & Play • Ergonomic Grip',
+        fullDetails: 'Item Number: #38\nCategory: Laptop & Computer Accessories\nCondition: Brand New\nConnection: USB Wired\nCompatibility: Windows, macOS, ChromeOS\nAvailability: In Stock • Ready in Al Koudh, Seeb',
+        price: '2.500 OMR',
+        oldPrice: '3.500 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://cdn11.bigcommerce.com/s-sp9oc95xrw/images/stencil/1280x1280/products/21604/75889/zm59__44954.1706946143.png?c=2%3Fimbypass%3Don",
+        fallbackText: 'USB Wired Mouse ZM59/52'
+      },
+      {
+        id: 'acc-39',
+        order: 39,
+        title: 'Wireless Mouse ZM20',
+        condition: 'Brand New',
+        category: 'laptop-accessories',
+        deal: false,
+        badge: 'NEW • #39',
+        badgeClass: 'bg-ic-navy text-white',
+        specs: '2.4GHz Wireless Mouse • USB Nano Receiver • Smooth Tracking',
+        fullDetails: 'Item Number: #39\nCategory: Laptop & Computer Accessories\nCondition: Brand New\nConnection: 2.4GHz Wireless Nano Receiver\nCompatibility: Laptops & Desktops\nAvailability: In Stock • Ready in Al Koudh, Seeb',
+        price: '4.500 OMR',
+        oldPrice: '5.500 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://smartbuy-me.com/cdn/shop/files/GOL0804ST0812-2_1024x.jpg?v=1742931458",
+        fallbackText: 'Wireless Mouse ZM20'
+      },
+      {
+        id: 'acc-40',
+        order: 40,
+        title: 'Wireless + Bluetooth Mouse ZM24',
+        condition: 'Brand New',
+        category: 'laptop-accessories',
+        deal: true,
+        badge: 'NEW • #40',
+        badgeClass: 'bg-ic-cyan text-white',
+        specs: 'Dual-Mode Wireless (2.4GHz USB + Bluetooth) • Silent Click',
+        fullDetails: 'Item Number: #40\nCategory: Laptop & Computer Accessories\nCondition: Brand New\nConnection: Dual Mode (2.4GHz Wireless + Bluetooth)\nCompatibility: Laptops, MacBooks, iPads & Tablets\nAvailability: In Stock • Ready in Al Koudh, Seeb',
+        price: '5.500 OMR',
+        oldPrice: '7.000 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://heatz.in/api/files/6948d04dd0116700a964df80",
+        fallbackText: 'Wireless + Bluetooth Mouse ZM24'
+      },
+      {
+        id: 'acc-41',
+        order: 41,
+        title: 'Logitech M171 Wireless Mouse',
+        condition: 'Brand New',
+        category: 'laptop-accessories',
+        deal: true,
+        badge: 'NEW • #41',
+        badgeClass: 'bg-emerald-600 text-white',
+        specs: 'Original Logitech 2.4GHz Wireless • 1000 DPI • 12-Month Battery',
+        fullDetails: 'Item Number: #41\nCategory: Laptop & Computer Accessories\nBrand: Logitech\nCondition: Brand New\nConnection: 2.4GHz Wireless USB Receiver\nRange: Up to 10 Meters\nAvailability: In Stock • Ready in Al Koudh, Seeb',
+        price: '5.500 OMR',
+        oldPrice: '6.900 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://www.alternate.de/p/600x600/8/7/Logitech_M171_Wireless__Maus%40%401248578.jpg",
+        fallbackText: 'Logitech M171 Wireless Mouse'
+      },
+      {
+        id: 'acc-42',
+        order: 42,
+        title: 'Dell Optical Wired Mouse',
+        condition: 'Brand New',
+        category: 'laptop-accessories',
+        deal: false,
+        badge: 'NEW • #42',
+        badgeClass: 'bg-ic-navy text-ic-gold',
+        specs: 'Original Dell MS116 Optical Wired Mouse • 1000 DPI • USB Plug & Play',
+        fullDetails: 'Item Number: #42\nCategory: Laptop & Computer Accessories\nBrand: Dell\nCondition: Brand New\nSensor: 1000 DPI Optical LED\nConnection: USB Wired\nAvailability: In Stock • Ready in Al Koudh, Seeb',
+        price: '3.500 OMR',
+        oldPrice: '4.500 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://sl-dev-s3.s3.amazonaws.com/product/66eb59190daa663cb497950d42c5e024-1765271704593.webp",
+        fallbackText: 'Dell Optical Wired Mouse'
+      },
+      {
+        id: 'acc-43',
+        order: 43,
+        title: 'Heatz Type-C 8-in-1 Multiport Hub X8',
+        condition: 'Brand New',
+        category: 'laptop-accessories',
+        deal: true,
+        badge: 'NEW • #43',
+        badgeClass: 'bg-ic-gold text-ic-navy',
+        specs: 'USB-C 8-in-1 Hub • 4K HDMI • USB 3.0 • PD Fast Charging • SD/TF • RJ45',
+        fullDetails: 'Item Number: #43\nCategory: Laptop & Computer Accessories\nBrand: Heatz (Model X8)\nCondition: Brand New\nPorts: 4K HDMI, USB 3.0, USB-C PD Charging, SD/MicroSD Card Slots, Ethernet\nCompatibility: MacBook, Dell, HP, Lenovo Type-C Laptops\nAvailability: In Stock • Ready in Al Koudh, Seeb',
+        price: '8.500 OMR',
+        oldPrice: '10.500 OMR',
+        stock: 'In Stock • Brand New',
+        image: makeModelFallbackUrl('Heatz Type-C 8-in-1 Hub X8', 43),
+        fallbackText: 'Heatz Type-C 8-in-1 Multiport Hub X8'
+      },
+      {
+        id: 'acc-44',
+        order: 44,
+        title: 'Heatz Smart ID Card Reader ZU10',
+        condition: 'Brand New',
+        category: 'laptop-accessories',
+        deal: true,
+        badge: 'NEW • #44',
+        badgeClass: 'bg-ic-cyanDark text-white',
+        specs: 'USB Smart Chip & Oman Civil ID Card Reader • Plug & Play',
+        fullDetails: 'Item Number: #44\nCategory: Laptop & Computer Accessories\nBrand: Heatz (Model ZU10)\nCondition: Brand New\nFunction: Oman Civil ID / Smart Card PKI Reader\nConnection: USB 2.0/3.0\nAvailability: In Stock • Ready in Al Koudh, Seeb',
+        price: '6.500 OMR',
+        oldPrice: '8.000 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://skygadgets.om/storage/media/QXHVdyjGaQbFlif3NG2ooKFAXGXmY5VxpymzsxuR.jpg",
+        fallbackText: 'Heatz Smart ID Card Reader ZU10'
+      },
+      {
+        id: 'acc-45',
+        order: 45,
+        title: 'Heatz 4-in-1 USB Hub ZU03',
+        condition: 'Brand New',
+        category: 'laptop-accessories',
+        deal: false,
+        badge: 'NEW • #45',
+        badgeClass: 'bg-ic-navy text-white',
+        specs: '4-Port High-Speed USB Expansion Hub • Compact Slim Design',
+        fullDetails: 'Item Number: #45\nCategory: Laptop & Computer Accessories\nBrand: Heatz (Model ZU03)\nCondition: Brand New\nPorts: 4x High-Speed USB Ports\nAvailability: In Stock • Ready in Al Koudh, Seeb',
+        price: '5.500 OMR',
+        oldPrice: '6.500 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://image.cdn.shpy.in/283527/1706516882348_SKU-0373_0.jpg?format=webp",
+        fallbackText: 'Heatz 4-in-1 USB Hub ZU03'
+      },
+      {
+        id: 'acc-46',
+        order: 46,
+        title: 'Heatz Gaming Keyboard & Mouse Combo ZK26',
+        condition: 'Brand New',
+        category: 'laptop-accessories',
+        deal: true,
+        badge: 'NEW • #46',
+        badgeClass: 'bg-rose-600 text-white',
+        specs: 'RGB Backlit Gaming Keyboard + High-DPI Gaming Mouse Combo',
+        fullDetails: 'Item Number: #46\nCategory: Laptop & Computer Accessories\nBrand: Heatz (Model ZK26)\nCondition: Brand New\nIncluded: RGB Backlit Keyboard + Gaming Mouse\nConnection: USB Wired\nAvailability: In Stock • Ready in Al Koudh, Seeb',
+        price: '10.500 OMR',
+        oldPrice: '12.900 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://down-id.img.susercontent.com/file/id-11134207-7ras8-m5877hlscu12e2",
+        fallbackText: 'Heatz Gaming Keyboard & Mouse Combo ZK26'
+      },
+      {
+        id: 'acc-47',
+        order: 47,
+        title: 'Heatz Wired Keyboard ZK17',
+        condition: 'Brand New',
+        category: 'laptop-accessories',
+        deal: false,
+        badge: 'NEW • #47',
+        badgeClass: 'bg-ic-cyanDark text-white',
+        specs: 'Full-Size USB Wired Office Keyboard • Spill-Resistant Keys',
+        fullDetails: 'Item Number: #47\nCategory: Laptop & Computer Accessories\nBrand: Heatz (Model ZK17)\nCondition: Brand New\nLayout: Full-Size with Numpad\nConnection: USB Wired\nAvailability: In Stock • Ready in Al Koudh, Seeb',
+        price: '2.500 OMR',
+        oldPrice: '3.500 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://cdn11.bigcommerce.com/s-sp9oc95xrw/images/stencil/1280x1280/products/17306/68296/zk-17__98280.1698216147.png?c=2",
+        fallbackText: 'Heatz Wired Keyboard ZK17'
+      },
+      {
+        id: 'acc-48',
+        order: 48,
+        title: 'Microdigit MD325WK Wireless Keyboard & Mouse Combo',
+        condition: 'Brand New',
+        category: 'laptop-accessories',
+        deal: false,
+        badge: 'NEW • #48',
+        badgeClass: 'bg-ic-navy text-white',
+        specs: '2.4GHz Wireless Slim Full-Size Keyboard & Optical Mouse Set',
+        fullDetails: 'Item Number: #48\nCategory: Laptop & Computer Accessories\nBrand: Microdigit (Model MD325WK)\nCondition: Brand New\nConnection: Single USB Nano Wireless Receiver\nAvailability: In Stock • Ready in Al Koudh, Seeb',
+        price: '8.500 OMR',
+        oldPrice: '10.000 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://alrumaihpc.com/wp-content/uploads/2024/01/MD325WK.jpg",
+        fallbackText: 'Microdigit MD325WK Wireless Keyboard & Mouse Combo'
+      },
+      {
+        id: 'acc-49',
+        order: 49,
+        title: 'Logitech K120 Keyboard',
+        condition: 'Brand New',
+        category: 'laptop-accessories',
+        deal: false,
+        badge: 'NEW • #49',
+        badgeClass: 'bg-emerald-600 text-white',
+        specs: 'Original Logitech K120 USB Wired Keyboard • Spill-Resistant • Quiet Keys',
+        fullDetails: 'Item Number: #49\nCategory: Laptop & Computer Accessories\nBrand: Logitech (Model K120)\nCondition: Brand New\nConnection: USB Wired Plug & Play\nAvailability: In Stock • Ready in Al Koudh, Seeb',
+        price: '6.500 OMR',
+        oldPrice: '7.900 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://cdn11.bigcommerce.com/s-9nntib/images/stencil/1500x1500/products/70466/359285/logitech_k120_usb_wired_keyboard_black__34293.1765739750.jpg?c=2",
+        fallbackText: 'Logitech K120 Keyboard'
+      },
+      {
+        id: 'acc-50',
+        order: 50,
+        title: 'Logitech MK220 Keyboard & Mouse Combo',
+        condition: 'Brand New',
+        category: 'laptop-accessories',
+        deal: true,
+        badge: 'NEW • #50',
+        badgeClass: 'bg-ic-cyan text-white',
+        specs: 'Original Logitech MK220 Compact 2.4GHz Wireless Keyboard & Mouse',
+        fullDetails: 'Item Number: #50\nCategory: Laptop & Computer Accessories\nBrand: Logitech (Model MK220)\nCondition: Brand New\nConnection: 2.4GHz Wireless USB Receiver\nAvailability: In Stock • Ready in Al Koudh, Seeb',
+        price: '8.500 OMR',
+        oldPrice: '10.500 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://dojiw2m9tvv09.cloudfront.net/48881/product/kit-inalambrico-teclado-mouse-logitech-mk220-d_nq_np_616530-mpe31254222584_062019-f1417.jpg",
+        fallbackText: 'Logitech MK220 Keyboard & Mouse Combo'
+      },
+      {
+        id: 'acc-51',
+        order: 51,
+        title: 'Pawa Slim Wired Keyboard & Mouse Combo',
+        condition: 'Brand New',
+        category: 'laptop-accessories',
+        deal: false,
+        badge: 'NEW • #51',
+        badgeClass: 'bg-ic-cyanDark text-white',
+        specs: 'Slim Profile USB Wired Keyboard + Precision Optical Mouse Set',
+        fullDetails: 'Item Number: #51\nCategory: Laptop & Computer Accessories\nBrand: Pawa\nCondition: Brand New\nConnection: USB Wired\nAvailability: In Stock • Ready in Al Koudh, Seeb',
+        price: '6.500 OMR',
+        oldPrice: '7.500 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://jackmobileoman.com/assets/uploads/thumbs/c6a34c6125597c3f8f80267b6bc1a4c0.jpg",
+        fallbackText: 'Pawa Slim Wired Keyboard & Mouse Combo'
+      },
+      {
+        id: 'acc-52',
+        order: 52,
+        title: 'Belkin Wireless Keyboard & Mouse Combo',
+        condition: 'Brand New',
+        category: 'laptop-accessories',
+        deal: true,
+        badge: 'NEW • #52',
+        badgeClass: 'bg-ic-navy text-ic-gold',
+        specs: 'Original Belkin 2.4GHz Wireless Full-Size Keyboard & Contoured Mouse',
+        fullDetails: 'Item Number: #52\nCategory: Laptop & Computer Accessories\nBrand: Belkin\nCondition: Brand New\nConnection: 2.4GHz Wireless USB Receiver\nAvailability: In Stock • Ready in Al Koudh, Seeb',
+        price: '9.500 OMR',
+        oldPrice: '11.500 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://www.pc-canada.com/dd2/img/item/300x300-ORIGINAL/B/BBZ010TT.jpg",
+        fallbackText: 'Belkin Wireless Keyboard & Mouse Combo'
+      },
+      {
+        id: 'acc-53',
+        order: 53,
+        title: 'Hoco W35 Headphones',
+        condition: 'Brand New',
+        category: 'laptop-accessories',
+        deal: true,
+        badge: 'NEW • #53',
+        badgeClass: 'bg-ic-cyan text-white',
+        specs: 'Bluetooth 5.3 Wireless Over-Ear Headphones • 40H Battery • AUX + TF Mode',
+        fullDetails: 'Item Number: #53\nCategory: Laptop & Computer Accessories\nBrand: Hoco (Model W35)\nCondition: Brand New\nConnectivity: Bluetooth 5.3 + 3.5mm AUX Wired\nBattery Life: Up to 40 Hours\nAvailability: In Stock • Ready in Al Koudh, Seeb',
+        price: '8.500 OMR',
+        oldPrice: '10.500 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lnzcinpym0l6e1",
+        fallbackText: 'Hoco W35 Headphones'
+      },
+      {
+        id: 'acc-54',
+        order: 54,
+        title: 'Heatz Wired Headphones ZG33',
+        condition: 'Brand New',
+        category: 'laptop-accessories',
+        deal: false,
+        badge: 'NEW • #54',
+        badgeClass: 'bg-ic-navy text-white',
+        specs: 'Stereo Over-Ear Wired Headset with Built-in Mic • 3.5mm Audio Jack',
+        fullDetails: 'Item Number: #54\nCategory: Laptop & Computer Accessories\nBrand: Heatz (Model ZG33)\nCondition: Brand New\nConnection: 3.5mm Wired with Microphone\nAvailability: In Stock • Ready in Al Koudh, Seeb',
+        price: '5.500 OMR',
+        oldPrice: '6.900 OMR',
+        stock: 'In Stock • Brand New',
+        image: makeModelFallbackUrl('Heatz Wired Headset ZG33', 54),
+        fallbackText: 'Heatz Wired Headphones ZG33'
+      },
+      {
+        id: 'acc-55',
+        order: 55,
+        title: 'Soundstream Heatz Headphones',
+        condition: 'Brand New',
+        category: 'laptop-accessories',
+        deal: true,
+        badge: 'NEW • #55',
+        badgeClass: 'bg-ic-gold text-ic-navy',
+        specs: 'Premium Deep-Bass Wireless & Wired Over-Ear Headphones • Cushioned Comfort',
+        fullDetails: 'Item Number: #55\nCategory: Laptop & Computer Accessories\nBrand: Heatz Soundstream\nCondition: Brand New\nFeatures: Deep Bass Drivers, Wireless Bluetooth + Wired AUX\nAvailability: In Stock • Ready in Al Koudh, Seeb',
+        price: '12.500 OMR',
+        oldPrice: '15.000 OMR',
+        stock: 'In Stock • Brand New',
+        image: "https://storage.googleapis.com/shy-pub/283527/1694505336899_SKU-0248_0.jpg",
+        fallbackText: 'Soundstream Heatz Headphones'
+      }
+    ];
+
+    function readJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function writeJson(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch (err) {
+        console.error('localStorage save error:', err);
+        return false;
+      }
+    }
+
+    // Load, migrate and merge the complete 55-item catalog without overwriting custom product data.
+    let products = readJson(STORAGE_KEYS.PRODUCTS, null);
+    if (!Array.isArray(products) || products.length === 0) {
+      products = defaultInventory.map(p => ({ ...p }));
+      writeJson(STORAGE_KEYS.PRODUCTS, products);
+    } else {
+      let migrated = false;
+      const defaultsById = new Map(defaultInventory.map(p => [String(p.id), p]));
+      const existingIds = new Set(products.map(p => String(p.id)));
+      products = products.map(p => {
+        const def = defaultsById.get(String(p.id));
+        if (!def) return p;
+        const next = { ...p };
+        if (next.title !== def.title) { next.title = def.title; migrated = true; }
+        if (next.fallbackText !== def.fallbackText) { next.fallbackText = def.fallbackText; migrated = true; }
+        if (next.category !== def.category) { next.category = def.category; migrated = true; }
+        if (typeof next.image === 'string' && next.image.includes('placehold.co') && next.image !== def.image) { next.image = def.image; migrated = true; }
+        return next;
+      });
+      defaultInventory.forEach(def => {
+        if (!existingIds.has(String(def.id))) { products.push({ ...def }); migrated = true; }
+      });
+      products.sort((a,b) => (Number(a.order)||9999) - (Number(b.order)||9999));
+      if (migrated) writeJson(STORAGE_KEYS.PRODUCTS, products);
+    }
+
+    let currentUploadedDataUrl = '';
+
+    function showBanner(msg, type = 'success') {
+      const el = document.getElementById('statusBanner');
+      el.textContent = msg;
+      el.className = type === 'error'
+        ? 'p-3.5 rounded-2xl border bg-rose-50 border-rose-200 text-rose-700 text-xs font-extrabold'
+        : 'p-3.5 rounded-2xl border bg-emerald-50 border-emerald-200 text-emerald-800 text-xs font-extrabold';
+      el.classList.remove('hidden');
+      clearTimeout(showBanner._timer);
+      showBanner._timer = setTimeout(() => el.classList.add('hidden'), 4000);
+    }
+
+    // Authentication Flow: First-Time Setup, Sign In, Change Password, Reset Credentials
+    function syncAuthUI() {
+      const savedAuth = readJson(STORAGE_KEYS.ADMIN_AUTH, null);
+      const session = readJson(STORAGE_KEYS.ADMIN_SESSION, null);
+      const isLoggedIn = Boolean(savedAuth && session && session.email === savedAuth.email);
+
+      const errBox = document.getElementById('loginErrorBox');
+      errBox.classList.add('hidden');
+
+      if (isLoggedIn) {
+        document.getElementById('loginSection').classList.add('hidden');
+        document.getElementById('dashboardSection').classList.remove('hidden');
+        document.getElementById('headerLogoutBtn').classList.remove('hidden');
+        document.getElementById('activeOwnerLabel').textContent = session.email;
+        prepareNewProductForm();
+        renderInventoryList();
+      } else {
+        document.getElementById('loginSection').classList.remove('hidden');
+        document.getElementById('dashboardSection').classList.add('hidden');
+        document.getElementById('changePasswordPanel').classList.add('hidden');
+        document.getElementById('headerLogoutBtn').classList.add('hidden');
+
+        if (!savedAuth) {
+          document.getElementById('setupNoticeBox').classList.remove('hidden');
+          document.getElementById('loginSubmitBtn').textContent = 'Save & Open Admin Panel';
+          document.getElementById('resetCredentialsWrap').classList.add('hidden');
+        } else {
+          document.getElementById('setupNoticeBox').classList.add('hidden');
+          document.getElementById('loginSubmitBtn').textContent = 'Login to Admin Panel';
+          document.getElementById('resetCredentialsWrap').classList.remove('hidden');
+        }
+      }
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+      const errBox = document.getElementById('loginErrorBox');
+      const savedAuth = readJson(STORAGE_KEYS.ADMIN_AUTH, null);
+
+      if (!savedAuth) {
+        writeJson(STORAGE_KEYS.ADMIN_AUTH, { email, password });
+        writeJson(STORAGE_KEYS.ADMIN_SESSION, { email, loggedInAt: Date.now() });
+        document.getElementById('loginPassword').value = '';
+        syncAuthUI();
+        return;
+      }
+
+      if (savedAuth.email === email && savedAuth.password === password) {
+        writeJson(STORAGE_KEYS.ADMIN_SESSION, { email, loggedInAt: Date.now() });
+        document.getElementById('loginPassword').value = '';
+        syncAuthUI();
+      } else {
+        errBox.textContent = 'Incorrect email or password. Please check and try again.';
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    function toggleChangePasswordBox() {
+      const panel = document.getElementById('changePasswordPanel');
+      panel.classList.toggle('hidden');
+      document.getElementById('currentPasswordInput').value = '';
+      document.getElementById('newPasswordInput').value = '';
+    }
+
+    function handleChangePassword(e) {
+      e.preventDefault();
+      const currentPwd = document.getElementById('currentPasswordInput').value;
+      const newPwd = document.getElementById('newPasswordInput').value;
+      const savedAuth = readJson(STORAGE_KEYS.ADMIN_AUTH, null);
+
+      if (!savedAuth || savedAuth.password !== currentPwd) {
+        showBanner('Current password is incorrect.', 'error');
+        return;
+      }
+
+      writeJson(STORAGE_KEYS.ADMIN_AUTH, { ...savedAuth, password: newPwd });
+      document.getElementById('currentPasswordInput').value = '';
+      document.getElementById('newPasswordInput').value = '';
+      document.getElementById('changePasswordPanel').classList.add('hidden');
+      showBanner('Admin password updated successfully.');
+    }
+
+    function logoutAdmin() {
+      localStorage.removeItem(STORAGE_KEYS.ADMIN_SESSION);
+      syncAuthUI();
+    }
+
+    function resetOwnerCredentials() {
+      localStorage.removeItem(STORAGE_KEYS.ADMIN_AUTH);
+      localStorage.removeItem(STORAGE_KEYS.ADMIN_SESSION);
+      document.getElementById('loginEmail').value = '';
+      document.getElementById('loginPassword').value = '';
+      syncAuthUI();
+    }
+
+    // Image Resize & Compression Helper for Reliable localStorage Persistence
+    function compressImageFileToDataUrl(file, maxWidth = 720, maxHeight = 540, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Failed to read image file.'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Invalid image file.'));
+          img.onload = () => {
+            let { width, height } = img;
+            const ratio = Math.min(maxWidth / width, maxHeight / height, 1);
+            width = Math.round(width * ratio);
+            height = Math.round(height * ratio);
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            resolve({ dataUrl, width, height });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleDevicePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      try {
+        const { dataUrl, width, height } = await compressImageFileToDataUrl(file);
+        currentUploadedDataUrl = dataUrl;
+        document.getElementById('fieldImageUrl').value = dataUrl;
+        document.getElementById('imageModeBadge').textContent = 'Device Photo';
+        document.getElementById('photoMetaCaption').textContent = `Uploaded from device (${width}×${height}px compressed)`;
+        syncLiveCardPreview();
+        showBanner('Device picture loaded and compressed for saving.');
+      } catch (err) {
+        showBanner(err.message || 'Could not process image file.', 'error');
+      } finally {
+        event.target.value = '';
+      }
+    }
+
+    function handleManualImageUrlInput() {
+      const val = document.getElementById('fieldImageUrl').value.trim();
+      currentUploadedDataUrl = val.startsWith('data:image/') ? val : '';
+      if (val) {
+        document.getElementById('imageModeBadge').textContent = val.startsWith('data:image/') ? 'Data URL' : 'Image URL';
+        document.getElementById('photoMetaCaption').textContent = val.startsWith('data:image/') ? 'Embedded device image data' : 'External image link';
+      } else {
+        document.getElementById('imageModeBadge').textContent = 'Auto Preview';
+        document.getElementById('photoMetaCaption').textContent = 'Using clean model fallback preview';
+      }
+      syncLiveCardPreview();
+    }
+
+    function clearUploadedPhoto() {
+      currentUploadedDataUrl = '';
+      document.getElementById('fieldImageUrl').value = '';
+      document.getElementById('imageModeBadge').textContent = 'Auto Preview';
+      document.getElementById('photoMetaCaption').textContent = 'Cleared — using clean model fallback preview';
+      syncLiveCardPreview();
+    }
+
+    function syncLiveCardPreview() {
+      const orderVal = Number(document.getElementById('fieldOrder')?.value) || 1;
+      const titleVal = (document.getElementById('fieldTitle')?.value || '').trim() || 'Product Title';
+      const conditionVal = document.getElementById('fieldCondition')?.value || 'Used';
+      const priceVal = (document.getElementById('fieldPrice')?.value || '').trim() || '0 OMR';
+      const oldPriceVal = (document.getElementById('fieldOldPrice')?.value || '').trim();
+      const stockVal = (document.getElementById('fieldStock')?.value || '').trim() || 'In Stock • Ready';
+      const badgeVal = (document.getElementById('fieldBadge')?.value || '').trim() || `${conditionVal.toUpperCase()} • ${formatItemNum(orderVal)}`;
+      const specsVal = (document.getElementById('fieldSpecs')?.value || '').trim() || 'Specifications summary will appear here';
+      const imgUrlVal = (document.getElementById('fieldImageUrl')?.value || '').trim();
+
+      const fallbackSrc = buildPlaceholderImage(titleVal, orderVal);
+      const chosenSrc = currentUploadedDataUrl || imgUrlVal || fallbackSrc;
+
+      document.getElementById('previewCodeBadge').textContent = formatItemNum(orderVal);
+      document.getElementById('previewStatusBadge').textContent = badgeVal;
+      document.getElementById('previewStockText').textContent = `● ${stockVal}`;
+      document.getElementById('previewConditionText').textContent = conditionVal;
+      document.getElementById('previewCardTitle').textContent = titleVal;
+      document.getElementById('previewCardSpecs').textContent = specsVal;
+      document.getElementById('previewCardPrice').textContent = priceVal;
+
+      const oldEl = document.getElementById('previewCardOldPrice');
+      if (oldPriceVal) {
+        oldEl.textContent = oldPriceVal;
+        oldEl.classList.remove('hidden');
+      } else {
+        oldEl.classList.add('hidden');
+      }
+
+      const imgEl = document.getElementById('livePhotoPreview');
+      imgEl.onerror = function () {
+        this.onerror = null;
+        this.src = fallbackSrc;
+      };
+      imgEl.src = chosenSrc;
+      imgEl.alt = titleVal;
+    }
+
+    function composeFullDetailsText(condition, processor, memory, display, extra, extraLines) {
+      const lines = [];
+      if (condition) lines.push(`Condition: ${condition}`);
+      if (processor) lines.push(`Processor / Chip: ${processor}`);
+      if (memory) lines.push(`RAM / Storage: ${memory}`);
+      if (display) lines.push(`Display: ${display}`);
+      if (extra) lines.push(`Graphics / Camera / Design: ${extra}`);
+      if (extraLines) {
+        extraLines
+          .split('\n')
+          .map(l => l.trim())
+          .filter(Boolean)
+          .forEach(line => lines.push(line));
+      }
+      return lines.join('\n');
+    }
+
+    function extractSpecHintsFromFullDetails(fullDetailsText) {
+      const result = { processor: '', memory: '', display: '', extra: '', notes: [] };
+      if (!fullDetailsText) return result;
+
+      fullDetailsText.split('\n').forEach(raw => {
+        const line = raw.trim();
+        if (!line) return;
+        const lower = line.toLowerCase();
+        if (lower.startsWith('processor / chip:') || lower.startsWith('processor:') || lower.startsWith('chip:')) {
+          result.processor = line.split(':').slice(1).join(':').trim();
+        } else if (lower.startsWith('ram / storage:') || lower.startsWith('storage:') || lower.startsWith('ram:')) {
+          result.memory = line.split(':').slice(1).join(':').trim();
+        } else if (lower.startsWith('display:')) {
+          result.display = line.split(':').slice(1).join(':').trim();
+        } else if (lower.startsWith('graphics / camera / design:') || lower.startsWith('graphics:') || lower.startsWith('design:') || lower.startsWith('chip & camera:')) {
+          result.extra = line.split(':').slice(1).join(':').trim();
+        } else if (!lower.startsWith('condition:') && !lower.startsWith('item code:')) {
+          result.notes.push(line);
+        }
+      });
+
+      return result;
+    }
+
+    // Form State & CRUD Actions
+    function prepareNewProductForm() {
+      const maxOrder = products.reduce((max, item) => Math.max(max, Number(item.order) || 0), 0);
+      const nextOrder = maxOrder + 1;
+
+      document.getElementById('editingProductId').value = '';
+      document.getElementById('formHeading').textContent = `Add New Product (${formatItemNum(nextOrder)})`;
+      document.getElementById('fieldOrder').value = nextOrder;
+      document.getElementById('fieldTitle').value = '';
+      document.getElementById('fieldCondition').value = 'Used';
+      document.getElementById('fieldCategory').value = 'laptops';
+      document.getElementById('fieldPrice').value = '';
+      document.getElementById('fieldOldPrice').value = '';
+      document.getElementById('fieldBadge').value = `USED • ${formatItemNum(nextOrder)}`;
+      document.getElementById('fieldStock').value = 'In Stock • Ready';
+      document.getElementById('fieldSpecs').value = '';
+      document.getElementById('specProcessor').value = '';
+      document.getElementById('specMemory').value = '';
+      document.getElementById('specDisplay').value = '';
+      document.getElementById('specExtra').value = '';
+      document.getElementById('fieldFullDetails').value = '';
+      document.getElementById('fieldDeal').checked = false;
+
+      currentUploadedDataUrl = '';
+      document.getElementById('fieldImageUrl').value = '';
+      document.getElementById('imageModeBadge').textContent = 'Auto Preview';
+      document.getElementById('photoMetaCaption').textContent = 'Upload a photo from your device or paste an image URL';
+      syncLiveCardPreview();
+    }
+
+    function editProductItem(id) {
+      const item = products.find(p => String(p.id) === String(id));
+      if (!item) return;
+
+      const conditionVal = item.condition || (String(item.badge || '').toLowerCase().includes('new') ? 'Brand New' : 'Used');
+      const parsed = extractSpecHintsFromFullDetails(item.fullDetails || '');
+
+      document.getElementById('editingProductId').value = item.id;
+      document.getElementById('formHeading').textContent = `Edit Product (${formatItemNum(item.order)} ${item.title})`;
+      document.getElementById('fieldOrder').value = item.order || 1;
+      document.getElementById('fieldTitle').value = item.title || '';
+      document.getElementById('fieldCondition').value = conditionVal;
+      document.getElementById('fieldCategory').value = item.category || 'laptops';
+      document.getElementById('fieldPrice').value = item.price || '';
+      document.getElementById('fieldOldPrice').value = item.oldPrice || '';
+      document.getElementById('fieldBadge').value = item.badge || `${conditionVal.toUpperCase()} • ${formatItemNum(item.order)}`;
+      document.getElementById('fieldStock').value = item.stock || 'In Stock • Ready';
+      document.getElementById('fieldSpecs').value = item.specs || '';
+      document.getElementById('specProcessor').value = parsed.processor;
+      document.getElementById('specMemory').value = parsed.memory;
+      document.getElementById('specDisplay').value = parsed.display;
+      document.getElementById('specExtra').value = parsed.extra;
+      document.getElementById('fieldFullDetails').value = parsed.notes.join('\n');
+      document.getElementById('fieldDeal').checked = Boolean(item.deal);
+
+      const imgSrc = item.image || buildPlaceholderImage(item.title, item.order);
+      currentUploadedDataUrl = imgSrc.startsWith('data:image/') ? imgSrc : '';
+      document.getElementById('fieldImageUrl').value = imgSrc;
+      document.getElementById('imageModeBadge').textContent = imgSrc.startsWith('data:image/') ? 'Device Photo' : 'Image Link';
+      document.getElementById('photoMetaCaption').textContent = `Editing ${formatItemNum(item.order)} ${item.title}`;
+      syncLiveCardPreview();
+
+      document.getElementById('productForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function handleProductSave(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editingProductId').value.trim();
+      const order = Number(document.getElementById('fieldOrder').value) || 1;
+      const title = document.getElementById('fieldTitle').value.trim();
+      const condition = document.getElementById('fieldCondition').value || 'Used';
+      const category = document.getElementById('fieldCategory').value;
+      const price = document.getElementById('fieldPrice').value.trim();
+      const oldPrice = document.getElementById('fieldOldPrice').value.trim();
+      const badge = document.getElementById('fieldBadge').value.trim() || `${condition.toUpperCase()} • ${formatItemNum(order)}`;
+      const stock = document.getElementById('fieldStock').value.trim() || 'In Stock • Ready';
+      const specs = document.getElementById('fieldSpecs').value.trim();
+      const deal = document.getElementById('fieldDeal').checked;
+
+      const processor = document.getElementById('specProcessor').value.trim();
+      const memory = document.getElementById('specMemory').value.trim();
+      const display = document.getElementById('specDisplay').value.trim();
+      const extra = document.getElementById('specExtra').value.trim();
+      const extraNotes = document.getElementById('fieldFullDetails').value.trim();
+
+      const composedDetails = composeFullDetailsText(condition, processor, memory, display, extra, extraNotes);
+      const fullDetails = composedDetails || `Condition: ${condition}\n${specs}`;
+
+      const typedUrl = document.getElementById('fieldImageUrl').value.trim();
+      const image = currentUploadedDataUrl || typedUrl || buildPlaceholderImage(title, order);
+
+      const existing = editId ? products.find(p => String(p.id) === String(editId)) : null;
+
+      const updatedRecord = {
+        id: editId || `item-${Date.now()}`,
+        order,
+        title,
+        condition,
+        category,
+        deal,
+        badge,
+        badgeClass: existing?.badgeClass || (condition === 'Brand New' ? 'bg-ic-cyan text-white' : 'bg-ic-cyanDark text-white'),
+        specs,
+        fullDetails,
+        price,
+        oldPrice,
+        stock,
+        image,
+        fallbackText: title
+      };
+
+      if (editId && existing) {
+        products = products.map(p => (String(p.id) === String(editId) ? updatedRecord : p));
+      } else {
+        products.push(updatedRecord);
+      }
+
+      const saved = writeJson(STORAGE_KEYS.PRODUCTS, products);
+      if (!saved) {
+        showBanner('Storage limit reached. Try using a smaller photo or an external image URL.', 'error');
+        return;
+      }
+
+      renderInventoryList();
+      prepareNewProductForm();
+      showBanner(`Saved ${formatItemNum(order)} ${title} to ic_oman_products_v1 (synced with index.html).`);
+    }
+
+    function deleteProductItem(id) {
+      const target = products.find(p => String(p.id) === String(id));
+      products = products.filter(p => String(p.id) !== String(id));
+      writeJson(STORAGE_KEYS.PRODUCTS, products);
+      renderInventoryList();
+      if (target) {
+        showBanner(`Deleted ${formatItemNum(target.order)} ${target.title}.`);
+      }
+    }
+
+    function restoreDefaultCatalog() {
+      products = defaultInventory.map(item => ({ ...item }));
+      writeJson(STORAGE_KEYS.PRODUCTS, products);
+      renderInventoryList();
+      prepareNewProductForm();
+      showBanner(`Restored all ${defaultInventory.length} default items (15 Laptops, 10 iPhones, 12 Android Phones & 18 Laptop Accessories).`);
+    }
+
+    function exportInventoryJson() {
+      const payload = JSON.stringify(products, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'ic-oman-inventory-backup.json';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showBanner('Exported inventory backup JSON file.');
+    }
+
+    function importInventoryJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        try {
+          const parsed = JSON.parse(evt.target.result);
+          if (!Array.isArray(parsed)) {
+            showBanner('Invalid JSON format: expected a list of products.', 'error');
+            return;
+          }
+          products = parsed;
+          writeJson(STORAGE_KEYS.PRODUCTS, products);
+          renderInventoryList();
+          prepareNewProductForm();
+          showBanner(`Imported ${products.length} products into ic_oman_products_v1.`);
+        } catch (_) {
+          showBanner('Could not parse JSON file. Please choose a valid backup file.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function renderInventoryList() {
+      const container = document.getElementById('inventoryListContainer');
+      const countSpan = document.getElementById('inventoryCountSpan');
+      const filterText = (document.getElementById('adminFilterInput')?.value || '').toLowerCase().trim();
+      const catFilter = document.getElementById('adminCategoryFilter')?.value || 'all';
+
+      const sorted = [...products]
+        .sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999))
+        .filter(item => {
+          const matchesCat = catFilter === 'all' || item.category === catFilter;
+          if (!matchesCat) return false;
+          if (!filterText) return true;
+          const numStr = formatItemNum(item.order).toLowerCase();
+          return (
+            numStr.includes(filterText) ||
+            String(item.title || '').toLowerCase().includes(filterText) ||
+            String(item.condition || '').toLowerCase().includes(filterText) ||
+            String(item.category || '').toLowerCase().includes(filterText) ||
+            String(item.specs || '').toLowerCase().includes(filterText)
+          );
+        });
+
+      countSpan.textContent = products.length;
+
+      if (!sorted.length) {
+        container.innerHTML = `<div class="p-8 text-center text-xs text-slate-500">No matching products found. Add a product above or restore the 55 default items.</div>`;
+        return;
+      }
+
+      container.innerHTML = sorted.map(item => {
+        const fallback = buildPlaceholderImage(item.title, item.order);
+        const condLabel = item.condition || (String(item.badge || '').toLowerCase().includes('new') ? 'Brand New' : 'Used');
+        return `
+          <div class="py-3.5 px-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-ic-ice/70 rounded-xl transition">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <img
+                src="${item.image || fallback}"
+                alt="${item.title}"
+                onerror="this.onerror=null; this.src='${fallback}';"
+                class="w-16 h-12 rounded-xl object-contain bg-white border border-slate-200 p-1 shrink-0"
+              />
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md bg-ic-navy text-ic-gold font-black text-[11px]">${formatItemNum(item.order)}</span>
+                  <span class="font-extrabold text-ic-navy text-sm truncate">${item.title}</span>
+                  <span class="font-black text-ic-cyanDark text-xs">${item.price}</span>
+                  <span class="px-2 py-0.5 rounded-full ${condLabel === 'Brand New' ? 'bg-ic-cyanLight text-ic-cyanDark' : 'bg-slate-100 text-slate-700'} font-extrabold text-[10px]">${condLabel}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold text-[10px] uppercase">${item.category || 'laptops'}</span>
+                </div>
+                <p class="text-xs text-slate-500 truncate mt-0.5">${item.specs || ''}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+              <button type="button" onclick="editProductItem('${item.id}')" class="px-3.5 py-1.5 rounded-xl bg-ic-cyanLight hover:bg-ic-cyan text-ic-navy hover:text-white font-extrabold text-xs transition">
+                Edit
+              </button>
+              <button type="button" onclick="deleteProductItem('${item.id}')" class="px-3.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white font-extrabold text-xs transition">
+                Delete
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    syncAuthUI();
+  </script>
+</body>
+</html>
